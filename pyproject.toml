@@ -1,0 +1,45 @@
+[build-system]
+requires = [
+    "setuptools",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+requires-python = ">=3.10"
+name = "kedro_parameter_validation_bug"
+readme = "README.md"
+dynamic = [
+    "version",
+]
+dependencies = [
+    "ipython>=8.10",
+    "jupyterlab>=3.0",
+    "notebook",
+    "kedro~=1.3.1",
+    "pydantic>=2.13.2",
+]
+
+[project.scripts]
+kedro-parameter-validation-bug = "kedro_parameter_validation_bug.__main__:main"
+
+[project.entry-points."kedro.hooks"]
+
+[tool.setuptools.dynamic.version]
+attr = "kedro_parameter_validation_bug.__version__"
+
+[tool.setuptools.packages.find]
+where = [
+    "src",
+]
+namespaces = false
+
+[tool.kedro]
+package_name = "kedro_parameter_validation_bug"
+project_name = "kedro-parameter-validation-bug"
+kedro_init_version = "1.3.1"
+tools = "['None']"
+example_pipeline = "False"
+source_dir = "src"
+
+[tool.kedro_telemetry]
+project_id = "b3eae18d59344db2aa5cf75310c7eafa"
